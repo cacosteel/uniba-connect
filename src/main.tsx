@@ -18,7 +18,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
       defaultColorScheme="light"
       theme={{
         primaryColor: "unibaGreen",
-        primaryShade: 5,
+        primaryShade: 6,
         fontFamily: '"Inter", "Segoe UI", Roboto, Arial, sans-serif',
         lineHeights: { md: "1.5" },
         fontSizes: {
