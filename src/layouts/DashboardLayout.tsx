@@ -1,6 +1,7 @@
-import { Link, Outlet, useLocation } from "react-router-dom";
+import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import type { ComponentType } from "react";
+import toast from "react-hot-toast";
 import {
   Building2,
   ChevronDown,
@@ -8,11 +9,13 @@ import {
   CircleUserRound,
   ContactRound,
   LayoutDashboard,
+  LogOut,
   Megaphone,
   PackageSearch,
   Settings,
 } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
+import { signOut } from "../services/authService";
 
 type NavChild = {
   name: string;
@@ -29,10 +32,25 @@ type NavItem = {
 
 export default function DashboardLayout() {
   const location = useLocation();
+  const navigate = useNavigate();
   const { profile } = useAuth();
+  const [signingOut, setSigningOut] = useState(false);
   const [openGroups, setOpenGroups] = useState({
     communications: location.pathname.includes("email"),
   });
+
+  async function handleSignOut() {
+    setSigningOut(true);
+
+    try {
+      await signOut();
+      navigate("/login", { replace: true });
+    } catch (error) {
+      console.error("SIGN OUT ERROR:", error);
+      toast.error("Sign out failed. Please try again.");
+      setSigningOut(false);
+    }
+  }
 
   const communicationItems: NavChild[] = [
     { name: "Email Templates", path: "/dashboard/email-templates" },
@@ -155,13 +173,25 @@ export default function DashboardLayout() {
         </nav>
 
         <div className="caco-user-card">
-          <div className="caco-user-avatar">
-            {(profile?.full_name ?? "U").charAt(0).toUpperCase()}
+          <div className="caco-user-summary">
+            <div className="caco-user-avatar">
+              {(profile?.full_name ?? "U").charAt(0).toUpperCase()}
+            </div>
+            <div>
+              <div className="caco-user-name">{profile?.full_name ?? "User"}</div>
+              <div className="caco-user-role">{profile?.role}</div>
+            </div>
           </div>
-          <div>
-            <div className="caco-user-name">{profile?.full_name ?? "User"}</div>
-            <div className="caco-user-role">{profile?.role}</div>
-          </div>
+          <button
+            aria-label="Sign out"
+            className="caco-signout-button"
+            disabled={signingOut}
+            onClick={() => void handleSignOut()}
+            type="button"
+          >
+            <LogOut size={14} strokeWidth={1.8} />
+            <span>{signingOut ? "Signing out" : "Sign out"}</span>
+          </button>
         </div>
       </aside>
 

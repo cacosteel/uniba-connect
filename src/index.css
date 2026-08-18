@@ -342,10 +342,18 @@ body {
 .caco-user-card {
   display: flex;
   align-items: center;
-  gap: 9px;
+  justify-content: space-between;
+  gap: 10px;
   margin-top: auto;
   padding: 14px 6px 2px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.caco-user-summary {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
 }
 
 .caco-user-avatar {
@@ -370,6 +378,37 @@ body {
   font-size: 10px;
   text-transform: capitalize;
   color: var(--caco-sidebar-muted);
+}
+
+.caco-signout-button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  background: transparent;
+  color: #e4e9e1;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.caco-signout-button:hover:not(:disabled) {
+  border-color: rgba(95, 174, 61, 0.65);
+  background: rgba(95, 174, 61, 0.14);
+  color: #fff;
+}
+
+.caco-signout-button:focus-visible {
+  outline: 2px solid var(--caco-primary);
+  outline-offset: 2px;
+}
+
+.caco-signout-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 
 .caco-main {
